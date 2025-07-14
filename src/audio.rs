@@ -3,7 +3,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use anyhow::Context;
 
 pub fn render_audio(emulator: &mut Spc700Emulator, buffer: &mut [f32]) {
-    emulator.update_dsp_voices();
+    emulator.dsp.update_dsp_voices(&emulator.dsp_registers);
 
     let cycles_to_run = buffer.len() * 1024; // Estimación simple
     
@@ -14,18 +14,18 @@ pub fn render_audio(emulator: &mut Spc700Emulator, buffer: &mut [f32]) {
     for sample in buffer.iter_mut() {
         let mut mixed_sample = 0i16;
         for i in 0..8 {
-            let brr_block_address = emulator.voices[i].source as usize * 9;
+            let brr_block_address = emulator.dsp.voices[i].source as usize * 9;
             if brr_block_address + 9 > emulator.ram.len() { continue; }
             let brr_block = emulator.ram[brr_block_address..brr_block_address + 9].to_vec();
-            let decoded_samples = emulator.decode_brr_block(i, &brr_block);
+            let decoded_samples = emulator.dsp.decode_brr_block(i, &brr_block);
 
-            emulator.update_adsr(i);
-            let gain = emulator.apply_gain(i);
+            emulator.dsp.update_adsr(i);
+            let gain = emulator.dsp.apply_gain(i);
             let amplitude = gain as f32 / 2047.0;
             mixed_sample = mixed_sample.saturating_add((decoded_samples[0] as f32 * amplitude) as i16);
         }
 
-        *sample = emulator.apply_echo(mixed_sample) as f32 / 32768.0;
+        *sample = emulator.dsp.apply_echo(mixed_sample) as f32 / 32768.0;
     }
 }
 
