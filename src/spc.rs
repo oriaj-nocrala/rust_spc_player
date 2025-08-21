@@ -9,6 +9,7 @@ pub struct SpcFile {
     pub ram: [u8; 0x10000],      // 64KB RAM
     pub dsp_registers: [u8; 128], // DSP registers
     pub extra_ram: [u8; 64],      // Extra RAM
+    pub raw_data: Vec<u8>,        // Datos completos del archivo para acceso a BRR
     pub extended_id666: Option<Vec<u8>>, // Extended ID666 data
 }
 
@@ -90,6 +91,7 @@ impl SpcFile {
             ram,
             dsp_registers,
             extra_ram,
+            raw_data: data.to_vec(),  // Guardar datos completos del archivo
             extended_id666,
         })
     }

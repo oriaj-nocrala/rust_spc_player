@@ -1,61 +1,113 @@
 
-# SPC - Reproductor y Analizador de Archivos SPC
+# 🎵 Rust SPC Player
 
-Este proyecto es una herramienta de línea de comandos (CLI) escrita en Rust para analizar y, en el futuro, reproducir archivos de música de Super Nintendo (`.spc`).
+A Rust-based SPC (Super Nintendo sound file) player and emulator inspired by ZXTUNE. This project implements a SPC700 processor emulator with DSP for playing Super Nintendo music files.
 
-## Características Actuales
+> **⚠️ Status: In Development**  
+> This project is actively being developed. Core functionality is implemented but still undergoing improvements and testing.
 
-*   Análisis de metadatos de archivos `.spc`.
-*   Extracción de información de la cabecera y etiquetas ID666.
-*   Estructura básica para un emulador del procesador de sonido S-SMP (SPC700).
+## ✨ Features
 
-## Requisitos
+- **SPC700 Processor Emulation**: Implements key SPC700 opcodes for sound processing
+- **Digital Signal Processor (DSP)**: Voice synthesis with ADSR envelopes and BRR sample decoding
+- **Real-time Audio Playback**: Uses `cpal` for cross-platform audio streaming
+- **SPC File Parser**: Complete support for SPC headers, ID666 tags, and metadata
+- **Echo Effects**: Configurable delay and feedback for realistic sound reproduction
 
-*   **Rust**: Necesitarás tener `rustc` y `cargo` instalados. Puedes obtenerlos desde [rustup.rs](https://rustup.rs/).
+## 🏗️ Architecture
 
-## Construcción
+The emulator consists of four main components:
 
-Para compilar el proyecto, simplemente clona el repositorio y usa `cargo`:
+- **`spc700.rs`**: SPC700 CPU emulator with instruction execution
+- **`dsp.rs`**: Digital Signal Processor for voice synthesis and effects  
+- **`audio.rs`**: Real-time audio streaming and sample mixing
+- **`spc.rs`**: SPC file format parsing and loading
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Rust**: Install from [rustup.rs](https://rustup.rs/)
+
+### Building
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd spc
+git clone https://github.com/oriaj-nocrala/rust_spc_player.git
+cd rust_spc_player
 cargo build --release
 ```
 
-El ejecutable se encontrará en `target/release/spc`.
-
-## Uso
-
-Actualmente, la herramienta puede analizar un archivo `.spc` y mostrar su información.
+### Usage
 
 ```bash
-./target/release/spc info /ruta/a/tu/archivo.spc
+# Play an SPC file
+cargo run -- ejemplo.spc
+
+# Or use the release binary
+./target/release/spc ejemplo.spc
 ```
 
-## Herramientas de Desarrollo
+### Sample Files
 
-Este repositorio incluye un script de análisis de código para facilitar el desarrollo y reducir el consumo de tokens al interactuar con asistentes de IA.
+The repository includes `ejemplo.spc` as a test file to verify functionality.
 
-### Uso del Script de Análisis
+## 🛠️ Development Tools
 
-El script `tools/analisis.py` genera un resumen de alto nivel de la estructura del código Rust.
+### Code Analysis
 
-1.  **Navega al directorio de herramientas**:
-    ```bash
-    cd tools
-    ```
+Use the included Python analysis tool for development:
 
-2.  **Crea un entorno virtual y activa las dependencias** (solo la primera vez):
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install -r requirements.txt
-    ```
+```bash
+cd tools
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python analisis.py
+```
 
-3.  **Ejecuta el script**:
-    ```bash
-    python analisis.py
-    ```
+This generates a high-level overview of the codebase structure, useful for understanding the project without consuming excessive resources.
 
-Esto imprimirá en la consola un resumen de las dependencias, funciones, structs y otros elementos importantes del código fuente de Rust.
+## 🎯 Current Implementation Status
+
+### ✅ Implemented
+- SPC file loading and parsing
+- Basic SPC700 opcode execution (MOV, ADC, BCC, CALL, RET, CLRC)
+- DSP voice processing with ADSR envelopes
+- BRR sample decompression
+- Real-time audio output
+- Echo buffer effects
+
+### 🔄 In Progress
+- Complete SPC700 instruction set
+- Advanced DSP features
+- Performance optimizations
+- Better error handling
+
+### 📋 Planned
+- GUI interface
+- Recording/export functionality
+- Multiple audio format support
+- Plugin system for effects
+
+## 🤝 Contributing
+
+This project is in active development. Feel free to:
+
+- Report bugs and issues
+- Suggest new features
+- Submit pull requests
+- Provide test SPC files
+
+## 📄 License
+
+This project is open source. See LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- Inspired by the [ZXTUNE](https://zxtune.bitbucket.io/) project
+- Based on SPC700 and S-DSP documentation from the Super Nintendo development community
+- Special thanks to the Rust audio community for the excellent `cpal` crate
+
+---
+
+**Note**: This is a learning project exploring audio emulation and real-time audio processing in Rust. The implementation prioritizes educational value and code clarity.
